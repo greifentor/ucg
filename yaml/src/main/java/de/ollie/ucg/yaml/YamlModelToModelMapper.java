@@ -74,6 +74,9 @@ class YamlModelToModelMapper {
 	}
 
 	private EnumModel getEnumModel(YamlEnumDefinition enumDefinition) {
-		return new EnumModel().setName(enumDefinition.getName()).setIdentifiers(enumDefinition.getIdentifiers());
+		return new EnumModel()
+			.setName(enumDefinition.getName())
+			.setIdentifiers(enumDefinition.getIdentifiers())
+			.setProperties(getProperties(enumDefinition.getProperties()));
 	}
 }

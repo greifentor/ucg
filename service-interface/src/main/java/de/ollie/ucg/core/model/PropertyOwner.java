@@ -3,9 +3,17 @@ package de.ollie.ucg.core.model;
 import static de.ollie.baselib.util.Check.ensure;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface PropertyOwner {
 	List<Property> getProperties();
+
+	default Optional<String> findPropertyValue(String propertyName) {
+		ensure(propertyName != null, "property name cannot be null!");
+		return getProperties() == null
+			? Optional.empty()
+			: getProperties().stream().filter(p -> propertyName.equals(p.getName())).map(Property::getValue).findFirst();
+	}
 
 	default boolean hasPropertyWithValue(String name, String value) {
 		ensure(name != null, "name cannot be null!");
