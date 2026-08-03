@@ -2,8 +2,8 @@ package de.ollie.ucg.core.service.impl;
 
 import static de.ollie.baselib.util.Check.ensure;
 
-import de.ollie.ucg.core.model.ClassModel;
 import de.ollie.ucg.core.model.GeneratorSetting;
+import de.ollie.ucg.core.model.PropertyOwner;
 import de.ollie.ucg.core.service.GeneratorExpressionEvaluationService;
 import de.ollie.ucg.core.service.port.UpnEvaluationPort;
 import jakarta.inject.Named;
@@ -17,15 +17,15 @@ public class GeneratorExpressionEvaluationServiceImpl implements GeneratorExpres
 	private final UpnEvaluationPort upnEvaluationPort;
 
 	@Override
-	public boolean suppressGeneratorForClassModel(ClassModel classModel, GeneratorSetting generatorSetting) {
-		ensure(classModel != null, "class model cannot be null!");
+	public boolean suppressGeneratorForPropertyOwner(PropertyOwner propertyOwner, GeneratorSetting generatorSetting) {
+		ensure(propertyOwner != null, "property owner cannot be null!");
 		ensure(generatorSetting != null, "generator setting cannot be null!");
 		if (generatorSetting.getGenerateWhen() != null) {
-			Stack<Object> stack = upnEvaluationPort.evaluate(generatorSetting.getGenerateWhen(), classModel);
+			Stack<Object> stack = upnEvaluationPort.evaluate(generatorSetting.getGenerateWhen(), propertyOwner);
 			return !stack.isEmpty() && !Boolean.TRUE.equals(stack.pop());
 		}
 		if (generatorSetting.getSuppressWhen() != null) {
-			Stack<Object> stack = upnEvaluationPort.evaluate(generatorSetting.getSuppressWhen(), classModel);
+			Stack<Object> stack = upnEvaluationPort.evaluate(generatorSetting.getSuppressWhen(), propertyOwner);
 			return !stack.isEmpty() && Boolean.TRUE.equals(stack.pop());
 		}
 		return false;

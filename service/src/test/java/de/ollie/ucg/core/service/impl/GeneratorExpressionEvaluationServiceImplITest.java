@@ -29,7 +29,7 @@ public class GeneratorExpressionEvaluationServiceImplITest {
 		GeneratorSetting generatorSetting = new GeneratorSetting()
 			.setGenerateWhen("classModel Load " + PROPERTY_NAME + " " + HasProperty.TOKEN);
 		// Run & Check
-		assertTrue(unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting));
+		assertTrue(unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting));
 	}
 
 	@Test
@@ -40,7 +40,7 @@ public class GeneratorExpressionEvaluationServiceImplITest {
 		// Run & Check
 		assertThrows(
 			MissingArgumentExpressionEvaluationException.class,
-			() -> unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting)
+			() -> unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting)
 		);
 	}
 
@@ -52,7 +52,7 @@ public class GeneratorExpressionEvaluationServiceImplITest {
 		// Run & Check
 		assertThrows(
 			MissingArgumentExpressionEvaluationException.class,
-			() -> unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting)
+			() -> unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting)
 		);
 	}
 }

@@ -40,7 +40,7 @@ class GeneratorExpressionEvaluationServiceImplTest {
 		void throwsAnException_passingANullValueAsClassModel() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.suppressGeneratorForClassModel(null, generatorSetting)
+				() -> unitUnderTest.suppressGeneratorForPropertyOwner(null, generatorSetting)
 			);
 		}
 
@@ -48,7 +48,7 @@ class GeneratorExpressionEvaluationServiceImplTest {
 		void throwsAnException_passingANullValueAsGeneratorSetting() {
 			assertThrows(
 				IllegalArgumentException.class,
-				() -> unitUnderTest.suppressGeneratorForClassModel(classModel, null)
+				() -> unitUnderTest.suppressGeneratorForPropertyOwner(classModel, null)
 			);
 		}
 
@@ -57,7 +57,7 @@ class GeneratorExpressionEvaluationServiceImplTest {
 			// Prepare
 			when(generatorSetting.getGenerateWhen()).thenReturn(null);
 			// Run & Check
-			assertFalse(unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting));
+			assertFalse(unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting));
 		}
 
 		@Test
@@ -67,7 +67,7 @@ class GeneratorExpressionEvaluationServiceImplTest {
 			when(generatorSetting.getGenerateWhen()).thenReturn(EXPRESSION);
 			when(upnEvaluationPort.evaluate(EXPRESSION, classModel)).thenReturn(stack);
 			// Run & Check
-			assertFalse(unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting));
+			assertFalse(unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting));
 		}
 
 		@Test
@@ -78,7 +78,7 @@ class GeneratorExpressionEvaluationServiceImplTest {
 			when(generatorSetting.getGenerateWhen()).thenReturn(EXPRESSION);
 			when(upnEvaluationPort.evaluate(EXPRESSION, classModel)).thenReturn(stack);
 			// Run & Check
-			assertTrue(unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting));
+			assertTrue(unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting));
 		}
 
 		@Test
@@ -89,7 +89,7 @@ class GeneratorExpressionEvaluationServiceImplTest {
 			when(generatorSetting.getGenerateWhen()).thenReturn(EXPRESSION);
 			when(upnEvaluationPort.evaluate(EXPRESSION, classModel)).thenReturn(stack);
 			// Run & Check
-			assertTrue(unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting));
+			assertTrue(unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting));
 		}
 
 		@Test
@@ -100,7 +100,7 @@ class GeneratorExpressionEvaluationServiceImplTest {
 			when(generatorSetting.getGenerateWhen()).thenReturn(EXPRESSION);
 			when(upnEvaluationPort.evaluate(EXPRESSION, classModel)).thenReturn(stack);
 			// Run & Check
-			assertFalse(unitUnderTest.suppressGeneratorForClassModel(classModel, generatorSetting));
+			assertFalse(unitUnderTest.suppressGeneratorForPropertyOwner(classModel, generatorSetting));
 		}
 	}
 }

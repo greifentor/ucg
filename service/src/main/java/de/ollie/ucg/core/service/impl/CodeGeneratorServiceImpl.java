@@ -34,7 +34,7 @@ public class CodeGeneratorServiceImpl implements CodeGeneratorService {
 			if (cs.getGeneratorType() == GeneratorType.CLASS) {
 				for (ClassModel classModel : model.getClasses()) {
 					if (
-						!generatorExpressionEvaluationService.suppressGeneratorForClassModel(classModel, cs) &&
+						!generatorExpressionEvaluationService.suppressGeneratorForPropertyOwner(classModel, cs) &&
 						!isLayerToIgnore(classModel, cs)
 					) {
 						GenerationResult generationResult = templateProcessorPort.process(configuration, cs, model, classModel);
@@ -43,7 +43,10 @@ public class CodeGeneratorServiceImpl implements CodeGeneratorService {
 				}
 			} else if (cs.getGeneratorType() == GeneratorType.ENUM) {
 				for (EnumModel enumModel : model.getEnums()) {
-					if (!isLayerToIgnore(enumModel, cs)) {
+					if (
+						!generatorExpressionEvaluationService.suppressGeneratorForPropertyOwner(enumModel, cs) &&
+						!isLayerToIgnore(enumModel, cs)
+					) {
 						GenerationResult generationResult = templateProcessorPort.process(configuration, cs, model, enumModel);
 						observer.codeGenerated(generationResult, cs, configuration);
 					}
