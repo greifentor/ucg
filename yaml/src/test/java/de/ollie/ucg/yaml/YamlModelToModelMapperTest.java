@@ -35,6 +35,8 @@ class YamlModelToModelMapperTest {
 	private static final String ENUM_NAME = "enum-name";
 	private static final String ENUM_01 = "enum-01";
 	private static final String ENUM_02 = "enum-02";
+	private static final String ENUM_PROPERTY_NAME = "enum-property-name";
+	private static final String ENUM_PROPERTY_VALUE = "enum-property-value";
 	private static final String IMPORT = "import";
 	private static final String TITLE = "title";
 	private static final String TITLE_PROPERTY_NAME = "title-property-name";
@@ -89,7 +91,14 @@ class YamlModelToModelMapperTest {
 							.setProperties(List.of())
 					)
 				)
-				.setEnums(List.of(new EnumModel().setIdentifiers(List.of(ENUM_01, ENUM_02)).setName(ENUM_NAME)))
+				.setEnums(
+					List.of(
+						new EnumModel()
+							.setIdentifiers(List.of(ENUM_01, ENUM_02))
+							.setName(ENUM_NAME)
+							.setProperties(List.of(new Property(ENUM_PROPERTY_NAME, ENUM_PROPERTY_VALUE)))
+					)
+				)
 				.setProperties(List.of(new Property(TITLE_PROPERTY_NAME, TITLE_PROPERTY_VALUE)))
 				.setTitle(TITLE);
 			YamlModel passed = new YamlModel(
@@ -118,7 +127,13 @@ class YamlModelToModelMapperTest {
 						List.of()
 					)
 				),
-				List.of(new YamlEnumDefinition(ENUM_NAME, List.of(ENUM_01, ENUM_02))),
+				List.of(
+					new YamlEnumDefinition(
+						ENUM_NAME,
+						List.of(ENUM_01, ENUM_02),
+						List.of(new YamlProperty(ENUM_PROPERTY_NAME, ENUM_PROPERTY_VALUE))
+					)
+				),
 				List.of(new YamlProperty(TITLE_PROPERTY_NAME, TITLE_PROPERTY_VALUE))
 			);
 			// Run

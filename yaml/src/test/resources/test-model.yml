@@ -19,3 +19,6 @@ enums:
     identifiers:
     - HARDCOVER
     - SOFTCOVER
+    properties:
+      - name: ignore-layers
+        value: persistence

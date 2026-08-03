@@ -17,4 +17,7 @@ public class YamlEnumDefinition {
 
 	@JsonProperty("identifiers")
 	private List<String> identifiers;
+
+	@JsonProperty("properties")
+	private List<YamlProperty> properties;
 }

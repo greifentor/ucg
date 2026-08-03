@@ -9,6 +9,7 @@ import de.ollie.ucg.core.model.GeneratorConfiguration;
 import de.ollie.ucg.core.model.GeneratorSetting;
 import de.ollie.ucg.core.model.GeneratorSetting.GeneratorType;
 import de.ollie.ucg.core.model.Model;
+import de.ollie.ucg.core.model.PropertyOwner;
 import de.ollie.ucg.core.model.Report;
 import de.ollie.ucg.core.service.CodeGeneratorService;
 import de.ollie.ucg.core.service.GeneratorExpressionEvaluationService;
@@ -42,8 +43,10 @@ public class CodeGeneratorServiceImpl implements CodeGeneratorService {
 				}
 			} else if (cs.getGeneratorType() == GeneratorType.ENUM) {
 				for (EnumModel enumModel : model.getEnums()) {
-					GenerationResult generationResult = templateProcessorPort.process(configuration, cs, model, enumModel);
-					observer.codeGenerated(generationResult, cs, configuration);
+					if (!isLayerToIgnore(enumModel, cs)) {
+						GenerationResult generationResult = templateProcessorPort.process(configuration, cs, model, enumModel);
+						observer.codeGenerated(generationResult, cs, configuration);
+					}
 				}
 			} else if (cs.getGeneratorType() == GeneratorType.MODEL) {
 				GenerationResult generationResult = templateProcessorPort.process(configuration, cs, model);
@@ -53,8 +56,8 @@ public class CodeGeneratorServiceImpl implements CodeGeneratorService {
 		return report;
 	}
 
-	private boolean isLayerToIgnore(ClassModel classModel, GeneratorSetting generatorSetting) {
-		return classModel
+	private boolean isLayerToIgnore(PropertyOwner propertyOwner, GeneratorSetting generatorSetting) {
+		return propertyOwner
 			.findPropertyValue("ignore-layers")
 			.map(v -> v.contains(generatorSetting.getLayer()))
 			.orElse(false);

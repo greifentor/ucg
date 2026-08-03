@@ -49,7 +49,14 @@ class YamlModelReaderTest {
 							.setProperties(List.of())
 					)
 				)
-				.setEnums(List.of(new EnumModel().setName("BookType").setIdentifiers(List.of("HARDCOVER", "SOFTCOVER"))));
+				.setEnums(
+					List.of(
+						new EnumModel()
+							.setName("BookType")
+							.setIdentifiers(List.of("HARDCOVER", "SOFTCOVER"))
+							.setProperties(List.of(new Property().setName("ignore-layers").setValue("persistence")))
+					)
+				);
 			// Run
 			Model returned = unitUnderTest.read("src/test/resources/test-model.yml");
 			// Check

@@ -11,8 +11,9 @@ import lombok.experimental.Accessors;
 @Data
 @Generated
 @ToString
-public class EnumModel implements NameOwner {
+public class EnumModel implements NameOwner, PropertyOwner {
 
 	private String name;
 	private List<String> identifiers = new ArrayList<>();
+	private List<Property> properties = new ArrayList<>();
 }

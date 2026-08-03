@@ -43,11 +43,6 @@ public class ClassModel implements NameOwner, PropertyOwner {
 		return getAttributes().stream().filter(a -> a.hasProperty(name)).findFirst();
 	}
 
-	public Optional<String> findPropertyValue(String propertyName) {
-		ensure(propertyName != null, "property name cannot be null!");
-		return getProperties().stream().filter(p -> p.getName().equals(propertyName)).map(Property::getValue).findFirst();
-	}
-
 	public String getAttributeNameWithPropertySeparated(String name) {
 		return NameSeparator.INSTANCE.getNameSeparated(getAttributeTypeNameByPropertyName(name), "_");
 	}
