@@ -2,6 +2,9 @@ package ${PackageName};
 
 import lombok.Data;
 import lombok.Generated;
+#if (${Class.hasAnAttributeWithPropertyAndValue("suppress-to-string", "true")})
+import lombok.ToString.Exclude;
+#end
 import lombok.experimental.Accessors;
 
 #foreach($Import in $Imports)
@@ -16,9 +19,13 @@ import ${Import};
 @Accessors(chain = true)
 @Data
 @Generated
-public class ${ClassName} {
+public class ${ClassName}#if(${Class.getPropertiesWithName("implements")}) implements #foreach($Property in ${Class.getPropertiesWithName("implements")})${Property.getValue()}#if($foreach.hasNext), #end#end#end {
 
 #foreach($Attribute in $Attributes)
+	#if (${Attribute.hasPropertyWithValue("suppress-to-string", "true")})
+
+	@Exclude
+	#end
 	private ${Attribute.getTypeName()} ${Attribute.getName()}#if(${Attribute.getDefaultValue()}) = ${Attribute.getDefaultValue()}#end;
 #end
 
