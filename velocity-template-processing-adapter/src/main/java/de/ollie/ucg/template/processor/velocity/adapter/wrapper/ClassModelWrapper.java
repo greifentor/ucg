@@ -252,6 +252,16 @@ public class ClassModelWrapper {
 		return classModel.getProperties().stream().anyMatch(p -> p.getName().equals(name));
 	}
 
+	public boolean hasPropertyWithNameAndValue(String name, String value) {
+		return classModel
+			.getProperties()
+			.stream()
+			.filter(p -> p.getName().equals(name))
+			.findFirst()
+			.filter(p -> (p.getValue() != null) && p.getValue().equals(value))
+			.isPresent();
+	}
+
 	public List<Property> getAllPropertiesByName(String name) {
 		return classModel.getProperties().stream().filter(p -> p.getName().equals(name)).toList();
 	}
