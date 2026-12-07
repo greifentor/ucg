@@ -33,6 +33,7 @@ class YamlGeneratorConfigurationToGeneratorConfigurationMapperTest {
 	private static final String TARGET_FILE_NAME = "targetFileName";
 	private static final String TEMPLATE = "template";
 	private static final String TYPE = "CLASS";
+	private static final String UNIT_NAME_PROCESSING = "unit-name-processing";
 
 	@InjectMocks
 	private YamlGeneratorConfigurationToGeneratorConfigurationMapper unitUnderTest;
@@ -62,6 +63,7 @@ class YamlGeneratorConfigurationToGeneratorConfigurationMapperTest {
 							.setTargetFileName(DEFAULT_TARGET_PATH)
 							.setTemplate(TEMPLATE)
 							.setType(TYPE)
+							.setUnitNameProcessing(UNIT_NAME_PROCESSING)
 					)
 				)
 				.setProperties(List.of(new YamlProperty(GENERAL_PROPERTY_NAME, GENERAL_PROPERTY_VALUE)));
@@ -80,6 +82,7 @@ class YamlGeneratorConfigurationToGeneratorConfigurationMapperTest {
 							.setTargetFileName(DEFAULT_TARGET_PATH)
 							.setTemplateFileName(TEMPLATE)
 							.setTemplatePath(PATH)
+							.setUnitNameProcessing(UNIT_NAME_PROCESSING)
 					)
 				)
 				.setProperties(List.of(new Property().setName(GENERAL_PROPERTY_NAME).setValue(GENERAL_PROPERTY_VALUE)));

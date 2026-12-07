@@ -38,7 +38,8 @@ class YamlGeneratorConfigurationToGeneratorConfigurationMapper {
 			.setSuppressWhen(yamlSetting.getSuppressWhen())
 			.setTargetFileName(yamlSetting.getTargetFileName())
 			.setTemplateFileName(yamlSetting.getTemplate())
-			.setTemplatePath(yamlSetting.getPath());
+			.setTemplatePath(yamlSetting.getPath())
+			.setUnitNameProcessing(yamlSetting.getUnitNameProcessing());
 	}
 
 	private GeneratorType getGeneratorType(String name) {

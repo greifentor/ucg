@@ -9,6 +9,8 @@ import de.ollie.ucg.core.model.AttributeModel;
 import de.ollie.ucg.core.model.ClassModel;
 import de.ollie.ucg.core.model.Model;
 import de.ollie.ucg.core.model.Property;
+import de.ollie.ucg.core.model.TypeModel;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
@@ -70,7 +72,7 @@ public class ClassModelWrapper {
 			.orElseThrow(() ->
 				new GenerationFailedException(
 					getName(),
-					null,
+					"-",
 					Type.NO_ATTRIBUTE_WITH_PROPERTY,
 					List.of(new Property().setName("property").setValue(name))
 				)
@@ -198,6 +200,24 @@ public class ClassModelWrapper {
 		return NameSeparator.INSTANCE.getNameSeparated(classModel.getName(), separator);
 	}
 
+	public List<String> getAllPropertyValuesByName(String propertyName) {
+		ensure(propertyName != null, "property name cannot be null!");
+		List<String> values = new ArrayList<>(
+			getPropertiesWithName(propertyName).stream().map(PropertyWrapper::getValue).toList()
+		);
+		values.addAll(
+			classModel
+				.getAttributes()
+				.stream()
+				.flatMap(a -> a.getType().getProperties().stream())
+				.filter(p -> propertyName.equalsIgnoreCase(p.getName()))
+				.map(Property::getValue)
+				.map(Object::toString)
+				.toList()
+		);
+		return values.stream().collect(Collectors.toSet()).stream().sorted().toList();
+	}
+
 	public List<String> getUniqueTypePropertyValuesByName(String typePropertyName) {
 		ensure(typePropertyName != null, "type property name cannot be null!");
 		return classModel
@@ -215,6 +235,15 @@ public class ClassModelWrapper {
 
 	public boolean hasAReferenceAttribute() {
 		return classModel.getAttributes().stream().anyMatch(AttributeModel::isReference);
+	}
+
+	public List<TypeModel> getReferenceTypes() {
+		return classModel
+			.getAttributes()
+			.stream()
+			.filter(AttributeModel::isReference)
+			.map(AttributeModel::getType)
+			.toList();
 	}
 
 	public boolean hasAnEnumTypeAttribute() {

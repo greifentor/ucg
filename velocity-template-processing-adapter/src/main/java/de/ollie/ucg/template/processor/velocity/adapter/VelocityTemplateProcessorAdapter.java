@@ -6,9 +6,11 @@ import de.ollie.ucg.core.model.GenerationResult;
 import de.ollie.ucg.core.model.GeneratorConfiguration;
 import de.ollie.ucg.core.model.GeneratorSetting;
 import de.ollie.ucg.core.model.Model;
+import de.ollie.ucg.core.model.PropertyOwner;
 import de.ollie.ucg.core.service.CodeGeneratorService;
 import de.ollie.ucg.core.service.SettingMappingService;
 import de.ollie.ucg.core.service.port.TemplateProcessorPort;
+import de.ollie.ucg.core.service.port.UpnEvaluationPort;
 import de.ollie.ucg.template.processor.velocity.adapter.wrapper.AttributeModelWrapper;
 import de.ollie.ucg.template.processor.velocity.adapter.wrapper.ClassModelWrapper;
 import de.ollie.ucg.template.processor.velocity.adapter.wrapper.EnumModelWrapper;
@@ -19,6 +21,7 @@ import jakarta.inject.Named;
 import java.io.StringWriter;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Stack;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Generated;
@@ -33,6 +36,7 @@ import org.apache.velocity.app.VelocityEngine;
 public class VelocityTemplateProcessorAdapter implements TemplateProcessorPort {
 
 	private final SettingMappingService settingMappingService;
+	private final UpnEvaluationPort upnEvaluationPort;
 
 	@AllArgsConstructor
 	@Data
@@ -57,12 +61,14 @@ public class VelocityTemplateProcessorAdapter implements TemplateProcessorPort {
 		context.put("ClassName", classModel.getName());
 		context.put("ClassNameAsAttribute", toAttributeName(classModel.getName()));
 		context.put("GeneratedCodeMarker", CodeGeneratorService.GENERATED_CODE_MARKER);
+		context.put("Layer", generatorSetting.getLayer());
 		context.put("Imports", getImports(classModelWrapper));
 		context.put("References", getReferences(classModel));
 		context.put("Model", createModelWrapper(model));
 		context.put("PackageName", settingMappingService.map(generatorSetting.getPackageName(), classModel.getName()));
 		context.put("Properties", generatorConfiguration.getPropertiesByNames());
-		return generateCode(generatorSetting, context).setUnitName(classModel.getName());
+		return generateCode(generatorSetting, context)
+			.setUnitName(evaluateUnitName(generatorSetting.getUnitNameProcessing(), classModel.getName(), classModel));
 	}
 
 	private ModelWrapper createModelWrapper(Model model) {
@@ -113,6 +119,11 @@ public class VelocityTemplateProcessorAdapter implements TemplateProcessorPort {
 			.toList();
 	}
 
+	private String evaluateUnitName(String toEvaluate, String unitName, PropertyOwner propertyOwner) {
+		Stack<Object> stack = upnEvaluationPort.evaluate(toEvaluate, propertyOwner);
+		return !stack.isEmpty() ? ((String) stack.pop()).replace("${UnitName}", unitName) : null;
+	}
+
 	@Override
 	public GenerationResult process(
 		GeneratorConfiguration generatorConfiguration,
@@ -125,10 +136,12 @@ public class VelocityTemplateProcessorAdapter implements TemplateProcessorPort {
 		context.put("EnumName", enumModel.getName());
 		context.put("EnumIdentifiers", enumModel.getIdentifiers());
 		context.put("GeneratedCodeMarker", CodeGeneratorService.GENERATED_CODE_MARKER);
+		context.put("Layer", generatorSetting.getLayer());
 		context.put("Model", createModelWrapper(model));
 		context.put("PackageName", settingMappingService.map(generatorSetting.getPackageName(), enumModel.getName()));
 		context.put("Properties", generatorConfiguration.getPropertiesByNames());
-		return generateCode(generatorSetting, context).setUnitName(enumModel.getName());
+		return generateCode(generatorSetting, context)
+			.setUnitName(evaluateUnitName(generatorSetting.getUnitNameProcessing(), enumModel.getName(), enumModel));
 	}
 
 	@Override
@@ -139,6 +152,7 @@ public class VelocityTemplateProcessorAdapter implements TemplateProcessorPort {
 	) {
 		VelocityContext context = new VelocityContext();
 		context.put("GeneratedCodeMarker", CodeGeneratorService.GENERATED_CODE_MARKER);
+		context.put("Layer", generatorSetting.getLayer());
 		context.put("Model", createModelWrapper(model));
 		context.put("PackageName", settingMappingService.map(generatorSetting.getPackageName(), "NONAME"));
 		context.put("Properties", generatorConfiguration.getPropertiesByNames());

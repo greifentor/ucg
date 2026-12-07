@@ -134,7 +134,7 @@ class ClassModelWrapperTest {
 			// Prepare
 			GenerationFailedException expected = new GenerationFailedException(
 				CLASS_NAME,
-				null,
+				"-",
 				Type.NO_ATTRIBUTE_WITH_PROPERTY,
 				List.of(new Property().setName("property").setValue(PROPERTY_NAME))
 			);
@@ -638,7 +638,7 @@ class ClassModelWrapperTest {
 			// Prepare
 			GenerationFailedException expected = new GenerationFailedException(
 				CLASS_NAME,
-				null,
+				"-",
 				Type.NO_ATTRIBUTE_WITH_PROPERTY,
 				List.of(new Property().setName("property").setValue(PROPERTY_NAME))
 			);

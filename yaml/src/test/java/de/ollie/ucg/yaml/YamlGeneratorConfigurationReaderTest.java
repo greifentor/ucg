@@ -44,6 +44,7 @@ class YamlGeneratorConfigurationReaderTest {
 							.setTargetFileName("${UnitName}Dbo")
 							.setTemplateFileName("Model.vc")
 							.setTemplatePath("velocity-template-processing-adapter/src/main/resources/templates")
+							.setUnitNameProcessing("${UnitName}")
 					)
 				)
 				.setProperties(List.of(new Property().setName("general-property-name").setValue("general-property-value")));

@@ -50,4 +50,7 @@ public class YamlGeneratorSetting {
 
 	@JsonProperty("template")
 	private String template;
+
+	@JsonProperty("unit-name-processing")
+	private String unitNameProcessing = "${UnitName}";
 }

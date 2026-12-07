@@ -32,6 +32,7 @@ public class GeneratorSetting {
 	private String targetFileName;
 	private String templateFileName;
 	private String templatePath;
+	private String unitNameProcessing;
 
 	public Optional<String> getPropertyByName(String propertyName) {
 		ensure(propertyName != null, "property name cannot be null!");
